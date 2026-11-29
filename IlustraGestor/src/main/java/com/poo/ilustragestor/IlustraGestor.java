@@ -4,6 +4,8 @@
 
 package com.poo.ilustragestor;
 
+import com.poo.ilustragestor.excepciones.EstadoInvalidoException;
+import com.poo.ilustragestor.excepciones.FormatoNoPermitidoException;
 import com.poo.ilustragestor.modelo.*;
 import com.poo.ilustragestor.servicio.DemoConcurrencia;
 import java.util.ArrayList;
@@ -51,12 +53,14 @@ public static void main(String[] args) {
         System.out.println("\n--- 5. Flujo y composición ---");
         retrato.asignarIlustrador(mika);
         retrato.cambiarEstado(EstadoEncargo.EN_PROCESO);
-        retrato.subirVersion("boceto.png", "PNG");
-        retrato.subirVersion("final.psd");
         try {
-            retrato.subirVersion("virus.exe");
-        } catch (IllegalArgumentException e) {
-            System.out.println("Error: " + e.getMessage());
+        retrato.subirVersion("boceto.png", "PNG");
+         retrato.subirVersion("final.psd");
+         retrato.subirVersion("virus.exe");
+        } catch (FormatoNoPermitidoException e) {
+        System.out.println("Error: " + e.getMessage());
+        } finally {
+        System.out.println("Versiones subidas al encargo: " + retrato.getIlustraciones().size());
         }
         retrato.marcarVersionFinal(2);
         retrato.cambiarEstado(EstadoEncargo.ENTREGADO);
@@ -75,6 +79,11 @@ public static void main(String[] args) {
             factura.agregarEncargo(diseno);
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
+        }
+        try {
+        retrato.cambiarEstado(EstadoEncargo.EN_PROCESO);
+        } catch (EstadoInvalidoException e) {
+        System.out.println("Error: " + e.getMessage());
         }
         
         System.out.println("\n--- 8. Concurrencia: facturación masiva ---");

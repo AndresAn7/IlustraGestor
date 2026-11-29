@@ -4,6 +4,7 @@
  */
 package com.poo.ilustragestor.modelo;
 
+import com.poo.ilustragestor.excepciones.EstadoInvalidoException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -39,7 +40,7 @@ public class Factura {
 
     public void agregarEncargo(Encargo encargo) {
         if (estado != EstadoFactura.PENDIENTE) {
-            throw new IllegalStateException("Solo se modifican facturas PENDIENTES.");
+            throw new EstadoInvalidoException("Solo se modifican facturas PENDIENTES.");
         }
         if (encargo.getEstado() != EstadoEncargo.ENTREGADO) {
             throw new IllegalArgumentException("Solo se facturan encargos ENTREGADOS: " + encargo);
@@ -83,7 +84,7 @@ public class Factura {
 
     public void marcarComoPagada() {
         if (encargos.isEmpty()) {
-            throw new IllegalStateException("No se puede pagar una factura sin encargos.");
+            throw new EstadoInvalidoException("No se puede pagar una factura sin encargos.");
         }
         this.estado = EstadoFactura.PAGADA;
         this.fechaPago = LocalDate.now();

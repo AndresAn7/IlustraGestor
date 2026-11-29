@@ -4,6 +4,8 @@
  */
 package com.poo.ilustragestor.modelo;
 
+import com.poo.ilustragestor.excepciones.EstadoInvalidoException;
+import com.poo.ilustragestor.excepciones.FormatoNoPermitidoException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -53,7 +55,7 @@ public abstract class Encargo {
 
     public void asignarIlustrador(Ilustrador ilustrador) {
         if (!ilustrador.puedeAceptarEncargo()) {
-            throw new IllegalStateException(ilustrador.getNombre() + " no puede aceptar más encargos.");
+            throw new EstadoInvalidoException(ilustrador.getNombre() + " no puede aceptar más encargos.");
         }
         this.ilustrador = ilustrador;
         ilustrador.recibirEncargo(this);
@@ -61,13 +63,13 @@ public abstract class Encargo {
 
     public void cambiarEstado(EstadoEncargo nuevoEstado) {
         if (estado == EstadoEncargo.ENTREGADO || estado == EstadoEncargo.CANCELADO) {
-            throw new IllegalStateException("Un encargo " + estado + " ya no puede cambiar de estado.");
+            throw new EstadoInvalidoException("Un encargo " + estado + " ya no puede cambiar de estado.");
         }
         if (nuevoEstado == EstadoEncargo.EN_PROCESO && ilustrador == null) {
-            throw new IllegalStateException("Debe asignarse un ilustrador antes de iniciar el encargo.");
+            throw new EstadoInvalidoException("Debe asignarse un ilustrador antes de iniciar el encargo.");
         }
         if (nuevoEstado == EstadoEncargo.ENTREGADO && obtenerVersionFinal() == null) {
-            throw new IllegalStateException("No se puede entregar sin una ilustración marcada como final.");
+            throw new EstadoInvalidoException("No se puede entregar sin una ilustración marcada como final.");
         }
         this.estado = nuevoEstado;
     }
@@ -76,16 +78,16 @@ public abstract class Encargo {
         cambiarEstado(EstadoEncargo.CANCELADO);
     }
 
-    public Ilustracion subirVersion(String rutaArchivo, String formato) {
+    public Ilustracion subirVersion(String rutaArchivo, String formato) throws FormatoNoPermitidoException {
         if (estado != EstadoEncargo.EN_PROCESO) {
-            throw new IllegalStateException("Solo se pueden subir versiones a un encargo EN_PROCESO.");
+            throw new EstadoInvalidoException("Solo se pueden subir versiones a un encargo EN_PROCESO.");
         }
         Ilustracion nueva = new Ilustracion(ilustraciones.size() + 1, formato, rutaArchivo);
         ilustraciones.add(nueva);
         return nueva;
     }
 
-    public Ilustracion subirVersion(String rutaArchivo) {
+    public Ilustracion subirVersion(String rutaArchivo) throws FormatoNoPermitidoException {
         int punto = rutaArchivo.lastIndexOf('.');
         String formato = (punto >= 0) ? rutaArchivo.substring(punto + 1) : "";
         return subirVersion(rutaArchivo, formato);

@@ -4,6 +4,7 @@
  */
 package com.poo.ilustragestor.servicio;
 
+import com.poo.ilustragestor.excepciones.FormatoNoPermitidoException;
 import com.poo.ilustragestor.modelo.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -79,7 +80,11 @@ private static List<Cliente> crearClientesConEncargosEntregados() {
     private static void entregar(Encargo encargo, Ilustrador ilustrador) {
         encargo.asignarIlustrador(ilustrador);
         encargo.cambiarEstado(EstadoEncargo.EN_PROCESO);
+        try {
         encargo.subirVersion("final.png");
+         } catch (FormatoNoPermitidoException e) {
+             throw new IllegalStateException("Dato de prueba inválido", e);
+}
         encargo.marcarVersionFinal(1);
         encargo.cambiarEstado(EstadoEncargo.ENTREGADO);
     }

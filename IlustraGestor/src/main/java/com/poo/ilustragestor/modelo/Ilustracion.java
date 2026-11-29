@@ -4,6 +4,7 @@
  */
 package com.poo.ilustragestor.modelo;
 
+import com.poo.ilustragestor.excepciones.FormatoNoPermitidoException;
 import java.time.LocalDate;
 
 /**
@@ -25,7 +26,7 @@ public class Ilustracion {
         this.rutaArchivo = "";
     }
 
-    Ilustracion(int version, String formato, String rutaArchivo) {
+    Ilustracion(int version, String formato, String rutaArchivo) throws FormatoNoPermitidoException {
         this.version = version;
         this.rutaArchivo = rutaArchivo;
         this.fechaCarga = LocalDate.now();
@@ -34,11 +35,10 @@ public class Ilustracion {
         this.formato = formato.toUpperCase();
     }
 
-    private void validarFormato(String formato) {
+    private void validarFormato(String formato) throws FormatoNoPermitidoException {
         ValidadorFormato validador = new ValidadorFormato();
         if (!validador.esFormatoValido(formato)) {
-            throw new IllegalArgumentException("Formato no permitido: " + formato
-                    + ". Permitidos: " + validador.getFormatosPermitidos());
+            throw new FormatoNoPermitidoException(formato, validador.getFormatosPermitidos());
         }
     }
 
@@ -58,7 +58,7 @@ public class Ilustracion {
         return formato;
     }
 
-    public void setFormato(String formato) {
+    public void setFormato(String formato) throws FormatoNoPermitidoException {
         validarFormato(formato);
         this.formato = formato.toUpperCase();
     }
