@@ -6,11 +6,17 @@ package com.poo.ilustragestor;
 
 import com.poo.ilustragestor.excepciones.EstadoInvalidoException;
 import com.poo.ilustragestor.excepciones.FormatoNoPermitidoException;
+import com.poo.ilustragestor.excepciones.PersistenciaException;
 import com.poo.ilustragestor.interfaces.Facturable;
 import com.poo.ilustragestor.interfaces.Notificable;
 import com.poo.ilustragestor.interfaces.Persistible;
 import com.poo.ilustragestor.modelo.*;
+import com.poo.ilustragestor.servicio.DatosCargados;
 import com.poo.ilustragestor.servicio.DemoConcurrencia;
+import com.poo.ilustragestor.servicio.RepositorioArchivos;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.time.LocalDate;
@@ -105,7 +111,26 @@ public static void main(String[] args) {
             System.out.println(p.aLinea());
         }
         
-        System.out.println("\n--- 9. Concurrencia: facturación masiva ---");
+        System.out.println("\n--- 9. Archivos ---");
+        Path ruta = Path.of("datos", "ilustragestor.txt");
+        RepositorioArchivos repositorio = new RepositorioArchivos(ruta);
+        try {
+            repositorio.guardar(guardables);
+            System.out.println("Guardados " + guardables.size() + " registros en " + ruta);
+            DatosCargados datos = repositorio.cargar();
+            System.out.println("Cargados: " + datos.clientes().size() + " clientes, "
+                    + datos.ilustradores().size() + " ilustradores, " + datos.encargos().size() + " encargos");
+            for (Encargo e : datos.encargos()) {
+                System.out.println(e + " | ilustrador: "
+                        + (e.getIlustrador() == null ? "ninguno" : e.getIlustrador().getNombre()));
+            }
+            Files.writeString(Path.of("datos", "corrupto.txt"), "CLIENTE;abc;Fulano\n");
+            new RepositorioArchivos(Path.of("datos", "corrupto.txt")).cargar();
+        } catch (PersistenciaException | IOException e) {
+            System.out.println("Error de archivo: " + e.getMessage());
+        }
+        
+        System.out.println("\n--- 10. Concurrencia: facturación masiva ---");
         DemoConcurrencia.ejecutar();
         
         try {

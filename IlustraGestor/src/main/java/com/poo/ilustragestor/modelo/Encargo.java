@@ -66,7 +66,8 @@ public abstract class Encargo implements Facturable, Persistible {
                 fechaSolicitud.toString(),
                 fechaEntregaEstimada.toString(),
                 String.valueOf(precioBase),
-                especificaciones);
+                Persistible.limpiar(especificaciones),
+                ilustrador == null ? "0" : String.valueOf(ilustrador.getId()));
 }
     
     public void asignarIlustrador(Ilustrador ilustrador) {
@@ -191,6 +192,17 @@ public abstract class Encargo implements Facturable, Persistible {
     public List<Ilustracion> getIlustraciones() {
         return Collections.unmodifiableList(ilustraciones);
     }
+    
+    public void restaurarDatos(LocalDate fechaSolicitud, LocalDate fechaEntrega,
+                           EstadoEncargo estado, Ilustrador ilustrador) {
+    this.fechaSolicitud = fechaSolicitud;
+    this.fechaEntregaEstimada = fechaEntrega;
+    this.estado = estado;
+    if (ilustrador != null) {
+        this.ilustrador = ilustrador;
+        ilustrador.recibirEncargo(this);
+    }
+}
 
     @Override
     public String toString() {

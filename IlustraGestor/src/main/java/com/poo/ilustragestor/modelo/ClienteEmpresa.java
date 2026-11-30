@@ -4,6 +4,8 @@
  */
 package com.poo.ilustragestor.modelo;
 
+import com.poo.ilustragestor.interfaces.Persistible;
+
 /**
  *
  * @author Grogu
@@ -45,11 +47,11 @@ public class ClienteEmpresa extends Cliente {
     @Override
     public String aLinea() {
      return String.join(SEPARADOR,
-            "EMPRESA",
-            String.valueOf(getId()),
-            getNombre(),
-            getCorreo(),
-            getTelefono(),
-            nit);
+        "EMPRESA",
+        String.valueOf(getId()),
+        Persistible.limpiar(getNombre()),
+        getCorreo(),
+        Persistible.limpiar(getTelefono()),
+        Persistible.limpiar(nit));
 }
 }

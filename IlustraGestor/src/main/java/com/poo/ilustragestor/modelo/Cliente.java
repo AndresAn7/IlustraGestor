@@ -85,8 +85,8 @@ public class Cliente extends Persona implements Notificable, Persistible {
         return String.join(SEPARADOR,
             "CLIENTE",
             String.valueOf(getId()),
-            getNombre(),
+            Persistible.limpiar(getNombre()),
             correo,
-            telefono);
+            Persistible.limpiar(telefono));
 }
 }

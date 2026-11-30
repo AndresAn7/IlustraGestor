@@ -12,5 +12,12 @@ public interface Persistible {
     String SEPARADOR = ";";
 
     String aLinea();
+    
+    static String limpiar(String texto) {
+    if (texto == null) {
+        return "";
+    }
+    return texto.replace(SEPARADOR, ",").replace("\r", " ").replace("\n", " ");
+}
 }    
 

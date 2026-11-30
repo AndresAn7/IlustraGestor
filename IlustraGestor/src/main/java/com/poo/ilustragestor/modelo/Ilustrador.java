@@ -100,8 +100,8 @@ public class Ilustrador extends Persona implements Persistible {
         return String.join(SEPARADOR,
             "ILUSTRADOR",
             String.valueOf(getId()),
-            getNombre(),
-            especialidad,
+            Persistible.limpiar(getNombre()),
+            Persistible.limpiar(especialidad),
             String.valueOf(maxEncargosSimultaneos),
             String.valueOf(disponible));
 }
