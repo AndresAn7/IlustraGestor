@@ -54,4 +54,10 @@ public class EncargoRetrato extends Encargo {
     public void setIncluyeFondo(boolean incluyeFondo) {
         this.incluyeFondo = incluyeFondo;
     }
+    
+  @Override
+public String aLinea() {
+    return "RETRATO" + SEPARADOR + super.aLinea() + SEPARADOR
+            + numeroPersonajes + SEPARADOR + incluyeFondo;
+}  
 }

@@ -6,6 +6,8 @@ package com.poo.ilustragestor.modelo;
 
 import com.poo.ilustragestor.excepciones.EstadoInvalidoException;
 import com.poo.ilustragestor.excepciones.FormatoNoPermitidoException;
+import com.poo.ilustragestor.interfaces.Facturable;
+import com.poo.ilustragestor.interfaces.Persistible;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -15,7 +17,7 @@ import java.util.List;
  *
  * @author Grogu
  */
-public abstract class Encargo {
+public abstract class Encargo implements Facturable, Persistible {
     
     private int id;
     private LocalDate fechaSolicitud;
@@ -41,9 +43,11 @@ public abstract class Encargo {
         this.estado = EstadoEncargo.PENDIENTE;
         cliente.agregarEncargo(this); 
     }
-
+    
+    @Override
     public abstract double calcularPrecio();
 
+    @Override
     public abstract String getTipo();
 
     public double calcularPrecio(double porcentajeDescuento) {
@@ -53,6 +57,18 @@ public abstract class Encargo {
         return calcularPrecio() * (1 - porcentajeDescuento);
     }
 
+    @Override
+    public String aLinea() {
+        return String.join(SEPARADOR,
+                String.valueOf(id),
+                String.valueOf(cliente.getId()),
+                estado.name(),
+                fechaSolicitud.toString(),
+                fechaEntregaEstimada.toString(),
+                String.valueOf(precioBase),
+                especificaciones);
+}
+    
     public void asignarIlustrador(Ilustrador ilustrador) {
         if (!ilustrador.puedeAceptarEncargo()) {
             throw new EstadoInvalidoException(ilustrador.getNombre() + " no puede aceptar más encargos.");

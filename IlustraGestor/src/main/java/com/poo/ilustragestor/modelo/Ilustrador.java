@@ -4,6 +4,7 @@
  */
 package com.poo.ilustragestor.modelo;
 
+import com.poo.ilustragestor.interfaces.Persistible;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -12,7 +13,7 @@ import java.util.List;
  *
  * @author Grogu
  */
-public class Ilustrador extends Persona {
+public class Ilustrador extends Persona implements Persistible {
     
     private String especialidad;
     private boolean disponible;
@@ -93,5 +94,15 @@ public class Ilustrador extends Persona {
         }
         this.maxEncargosSimultaneos = maxEncargosSimultaneos;
     }
-    
+
+    @Override
+    public String aLinea() {
+        return String.join(SEPARADOR,
+            "ILUSTRADOR",
+            String.valueOf(getId()),
+            getNombre(),
+            especialidad,
+            String.valueOf(maxEncargosSimultaneos),
+            String.valueOf(disponible));
+}
 }

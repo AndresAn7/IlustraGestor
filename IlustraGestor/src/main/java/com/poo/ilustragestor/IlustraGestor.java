@@ -6,6 +6,9 @@ package com.poo.ilustragestor;
 
 import com.poo.ilustragestor.excepciones.EstadoInvalidoException;
 import com.poo.ilustragestor.excepciones.FormatoNoPermitidoException;
+import com.poo.ilustragestor.interfaces.Facturable;
+import com.poo.ilustragestor.interfaces.Notificable;
+import com.poo.ilustragestor.interfaces.Persistible;
 import com.poo.ilustragestor.modelo.*;
 import com.poo.ilustragestor.servicio.DemoConcurrencia;
 import java.util.ArrayList;
@@ -86,7 +89,23 @@ public static void main(String[] args) {
         System.out.println("Error: " + e.getMessage());
         }
         
-        System.out.println("\n--- 8. Concurrencia: facturación masiva ---");
+        System.out.println("\n--- 8. Interfaces y herencia múltiple ---");
+        List<Notificable> destinatarios = List.of(andrea, nami);
+        for (Notificable n : destinatarios) {
+            n.notificar("Su encargo fue entregado.");
+        }
+
+        List<Facturable> cobrables = List.of(retrato, diseno);
+        for (Facturable f : cobrables) {
+            System.out.println(f.resumenFactura());
+        }
+
+        List<Persistible> guardables = List.of(andrea, nami, mika, retrato, diseno);
+        for (Persistible p : guardables) {
+            System.out.println(p.aLinea());
+        }
+        
+        System.out.println("\n--- 9. Concurrencia: facturación masiva ---");
         DemoConcurrencia.ejecutar();
         
         try {

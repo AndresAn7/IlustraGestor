@@ -41,4 +41,15 @@ public class ClienteEmpresa extends Cliente {
     public void setNit(String nit) {
         this.nit = nit;
     }
+    
+    @Override
+    public String aLinea() {
+     return String.join(SEPARADOR,
+            "EMPRESA",
+            String.valueOf(getId()),
+            getNombre(),
+            getCorreo(),
+            getTelefono(),
+            nit);
+}
 }

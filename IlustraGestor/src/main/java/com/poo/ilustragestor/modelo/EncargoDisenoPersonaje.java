@@ -36,6 +36,12 @@ public class EncargoDisenoPersonaje extends Encargo {
     public String getTipo() {
         return "Diseño de personaje";
     }
+    
+    @Override
+    public String aLinea() {
+        return "DISEÑO" + SEPARADOR + super.aLinea() + SEPARADOR
+            + numeroExpresiones + SEPARADOR + incluyeHojaReferencia;
+}
 
     public int getNumeroExpresiones() {
         return numeroExpresiones;

@@ -4,6 +4,8 @@
  */
 package com.poo.ilustragestor.modelo;
 
+import com.poo.ilustragestor.interfaces.Notificable;
+import com.poo.ilustragestor.interfaces.Persistible;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -12,7 +14,7 @@ import java.util.List;
  *
  * @author Grogu
  */
-public class Cliente extends Persona {
+public class Cliente extends Persona implements Notificable, Persistible {
     
     private String correo;
     private String telefono;
@@ -58,6 +60,7 @@ public class Cliente extends Persona {
         return Collections.unmodifiableList(encargos);
     }
 
+    @Override
     public String getCorreo() {
         return correo;
     }
@@ -76,5 +79,14 @@ public class Cliente extends Persona {
     public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
-   
+
+    @Override
+    public String aLinea() {
+        return String.join(SEPARADOR,
+            "CLIENTE",
+            String.valueOf(getId()),
+            getNombre(),
+            correo,
+            telefono);
+}
 }
