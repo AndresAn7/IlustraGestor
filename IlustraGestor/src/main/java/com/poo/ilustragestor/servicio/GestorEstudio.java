@@ -24,6 +24,7 @@ public class GestorEstudio {
     private final List<Cliente> clientes = new ArrayList<>();
     private final List<Ilustrador> ilustradores = new ArrayList<>();
     private final List<Encargo> encargos = new ArrayList<>();
+    private final ProcesadorFacturas procesador = new ProcesadorFacturas(300);
 
     public GestorEstudio(RepositorioArchivos repositorio) {
         this.repositorio = repositorio;
@@ -194,4 +195,18 @@ public class GestorEstudio {
         }
         return max + 1;
     }
+    
+    // ---------- Facturación ----------
+
+    public List<Factura> facturarSecuencial() {
+        return procesador.facturarSecuencial(clientes);
+}
+
+    public List<Factura> facturarConcurrente(int hilos) throws InterruptedException {
+        return procesador.facturarEnParalelo(clientes, hilos);
+}
+
+    public RegistroFacturacion getRegistroFacturacion() {
+        return procesador.getRegistro();
+}
 }

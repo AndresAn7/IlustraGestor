@@ -13,6 +13,7 @@ import com.poo.ilustragestor.servicio.GestorEstudio;
 import java.time.LocalDate;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
+import java.util.List;
 /**
  *
  * @author Grogu
@@ -50,8 +51,13 @@ public class MenuConsola {
                     System.out.println("Archivo rechazado: " + e.getMessage());
                 } catch (PersistenciaException e) {
                     System.out.println("Error de archivo: " + e.getMessage());
-                } catch (NoSuchElementException e) {
-                    opcion = 0; // se cerró la entrada: salimos
+                } 
+                 catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    System.out.println("La operación fue interrumpida.");
+                }
+                catch (NoSuchElementException e) {
+                    opcion = 0;
                 }
             }
         } finally {
@@ -80,11 +86,14 @@ public class MenuConsola {
         System.out.println(" 14. Cancelar encargo");
         System.out.println(" OTROS");
         System.out.println(" 15. Ver demostraciones de POO");
+        System.out.println(" FACTURACIÓN");
+        System.out.println(" 16. Facturar encargos entregados (secuencial vs concurrente)");
         System.out.println("  0. Salir (guarda los datos)");
         System.out.print("Opción: ");
     }
 
-    private void ejecutarOpcion(int opcion) throws FormatoNoPermitidoException, PersistenciaException {
+    private void ejecutarOpcion(int opcion)
+        throws FormatoNoPermitidoException, PersistenciaException, InterruptedException {
         switch (opcion) {
             case 1 -> registrarCliente();
             case 2 -> listarClientes();
@@ -120,6 +129,7 @@ public class MenuConsola {
                 System.out.println("Encargo cancelado.");
             }
             case 15 -> IlustraGestor.demostracion();
+            case 16 -> facturarEntregados();
             case 0 -> System.out.println("Hasta pronto.");
             default -> System.out.println("Opción no válida.");
         }
@@ -219,6 +229,36 @@ public class MenuConsola {
         }
         gestor.cambiarEstado(id, EstadoEncargo.valueOf(texto));
         System.out.println("Estado actualizado.");
+    }
+
+    // ---------- Facturación ----------
+
+    private void facturarEntregados() throws InterruptedException {
+        System.out.println("\n>> Facturación SECUENCIAL");
+        long inicio = System.nanoTime();
+        List<Factura> secuencial = gestor.facturarSecuencial();
+        long msSecuencial = (System.nanoTime() - inicio) / 1_000_000;
+        if (secuencial.isEmpty()) {
+            System.out.println("No hay encargos ENTREGADOS para facturar.");
+            return;
+        }
+        double totalSecuencial = gestor.getRegistroFacturacion().getTotalFacturado();
+
+        System.out.println("\n>> Facturación CONCURRENTE (4 hilos)");
+        inicio = System.nanoTime();
+        List<Factura> facturas = gestor.facturarConcurrente(4);
+        long msConcurrente = (System.nanoTime() - inicio) / 1_000_000;
+        double totalConcurrente = gestor.getRegistroFacturacion().getTotalFacturado();
+
+        System.out.println("\n--- Facturas emitidas ---");
+        for (Factura f : facturas) {
+            System.out.println(f.generarFactura());
+        }
+        System.out.println("\n--- Resultados ---");
+        System.out.println("Facturas emitidas: " + facturas.size());
+        System.out.println("Tiempo secuencial: " + msSecuencial + " ms | concurrente: " + msConcurrente + " ms");
+        System.out.println(String.format("Total secuencial: $%,.0f | Total concurrente: $%,.0f | coinciden: %s",
+                totalSecuencial, totalConcurrente, Math.abs(totalSecuencial - totalConcurrente) < 0.01));
     }
 
     // ---------- Lectura de datos ----------
