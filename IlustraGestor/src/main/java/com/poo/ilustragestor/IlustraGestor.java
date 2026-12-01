@@ -14,7 +14,9 @@ import com.poo.ilustragestor.modelo.*;
 import com.poo.ilustragestor.servicio.DatosCargados;
 import com.poo.ilustragestor.servicio.DemoConcurrencia;
 import com.poo.ilustragestor.servicio.DemoLigadura;
+import com.poo.ilustragestor.servicio.GestorEstudio;
 import com.poo.ilustragestor.servicio.RepositorioArchivos;
+import com.poo.ilustragestor.vista.MenuConsola;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -28,7 +30,12 @@ import java.time.LocalDate;
  */
 public class IlustraGestor {
 
-public static void main(String[] args) {
+    public static void main(String[] args) {
+    GestorEstudio gestor = new GestorEstudio(new RepositorioArchivos(Path.of("datos", "estudio.csv")));
+    new MenuConsola(gestor).iniciar();
+}
+
+public static void demostracion() {
 
         System.out.println("--- 1. Instanciación ---");
         Ilustrador ilustradorVacio = new Ilustrador();
@@ -113,7 +120,7 @@ public static void main(String[] args) {
         }
         
         System.out.println("\n--- 9. Archivos ---");
-        Path ruta = Path.of("datos", "ilustragestor.txt");
+        Path ruta = Path.of("datos", "demo.csv");
         RepositorioArchivos repositorio = new RepositorioArchivos(ruta);
         try {
             repositorio.guardar(guardables);

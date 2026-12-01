@@ -66,4 +66,4 @@ public class DemoLigadura {
                     + c.consultarHistorialEncargos().size() + " encargo(s) en su historial");
         }
     }
-}
+} 
