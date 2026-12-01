@@ -13,6 +13,7 @@ import com.poo.ilustragestor.interfaces.Persistible;
 import com.poo.ilustragestor.modelo.*;
 import com.poo.ilustragestor.servicio.DatosCargados;
 import com.poo.ilustragestor.servicio.DemoConcurrencia;
+import com.poo.ilustragestor.servicio.DemoLigadura;
 import com.poo.ilustragestor.servicio.RepositorioArchivos;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -130,7 +131,10 @@ public static void main(String[] args) {
             System.out.println("Error de archivo: " + e.getMessage());
         }
         
-        System.out.println("\n--- 10. Concurrencia: facturación masiva ---");
+        System.out.println("\n--- 10. Ligadura estática y dinámica ---");
+        DemoLigadura.ejecutar();
+        
+        System.out.println("\n--- 11. Concurrencia: facturación masiva ---");
         DemoConcurrencia.ejecutar();
         
         try {

@@ -20,7 +20,6 @@ public class Ilustrador extends Persona implements Persistible {
     private int maxEncargosSimultaneos;
     private final List<Encargo> encargosAsignados = new ArrayList<>();
 
-    /** Constructor por defecto. */
     public Ilustrador() {
         super();
         this.especialidad = "General";
